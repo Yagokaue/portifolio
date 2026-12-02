@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Portfólio</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <div class="auth-container" id="auth-container">
+        <div class="auth-box">
+            <h1>Admin Portfólio</h1>
+            <form id="login-form">
+                <input type="email" id="email" placeholder="Email" required>
+                <input type="password" id="password" placeholder="Senha" required>
+                <button type="submit" class="btn btn--primary">Entrar</button>
+            </form>
+            <p id="auth-error" class="error-message"></p>
+        </div>
+    </div>
+
+    <div class="admin-container" id="admin-container" style="display: none;">
+        <header class="admin-header">
+            <h1>Painel Administrativo</h1>
+            <button id="logout-btn" class="btn btn--outline">Sair</button>
+        </header>
+
+        <main class="admin-main">
+            <section class="admin-section">
+                <div class="section-header">
+                    <h2>Projetos Finalizados</h2>
+                    <button id="add-project-btn" class="btn btn--primary">+ Novo Projeto</button>
+                </div>
+                <div id="projects-list" class="admin-grid"></div>
+            </section>
+
+            <section class="admin-section">
+                <div class="section-header">
+                    <h2>Projetos em Desenvolvimento</h2>
+                    <button id="add-upcoming-btn" class="btn btn--primary">+ Novo Projeto</button>
+                </div>
+                <div id="upcoming-list" class="admin-grid"></div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="project-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Novo Projeto</h2>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <form id="project-form">
+                <input type="hidden" id="project-id">
+                <input type="hidden" id="project-type">
+                
+                <div class="form-group">
+                    <label>Título</label>
+                    <input type="text" id="project-title" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Descrição</label>
+                    <textarea id="project-desc" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Tags (separadas por vírgula)</label>
+                    <input type="text" id="project-tags" placeholder="HTML, CSS, JS" required>
+                </div>
+
+                <div class="form-group" id="github-group">
+                    <label>GitHub URL</label>
+                    <input type="url" id="project-github">
+                </div>
+
+                <div class="form-group" id="demo-group">
+                    <label>Demo URL</label>
+                    <input type="url" id="project-demo">
+                </div>
+
+                <div class="form-group" id="progress-group" style="display: none;">
+                    <label>Progresso (%)</label>
+                    <input type="number" id="project-progress" min="0" max="100" value="0">
+                </div>
+
+                <div class="form-group" id="status-group" style="display: none;">
+                    <label>Status</label>
+                    <select id="project-status">
+                        <option value="Em Progresso">Em Progresso</option>
+                        <option value="Planejado">Planejado</option>
+                        <option value="Pausado">Pausado</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn--outline" id="cancel-btn">Cancelar</button>
+                    <button type="submit" class="btn btn--primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/admin.js"></script>
+</body>
+</html>
